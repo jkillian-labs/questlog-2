@@ -68,8 +68,9 @@ header{padding:0 0 10px}
 #day{font-size:clamp(28px,8vw,50px);font-weight:300;color:var(--a1)}
 [data-skin=forest] #day{color:var(--ink)}
 #sub{display:none}
-#day{padding-right:120px}
-.donebtn{position:absolute;top:2px;right:16px;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:44px} /* date and Done on one centred line, with the gap the old "Saved on this device" line gave */
+
+.donebtn{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-weight:500;cursor:pointer}
 .donebtn .tk{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--a2);color:var(--on);font-size:12px}
 .donebtn b{color:var(--grey);font-weight:500}
 .donebtn b:empty{display:none}
@@ -83,8 +84,8 @@ form.dump button{min-width:48px;min-height:48px;border-radius:50%;border:0;backg
 <header>
   <div class="band"></div>
   <div class="wrap" style="position:relative">
-    <button class="donebtn" data-act="history" aria-label="Done: see everything you’ve finished"><span class="tk" aria-hidden="true">✓</span>Done<b id="dToday"></b></button>
-    <h1 id="day">Today</h1><div id="sub">Loading your list…</div>
+    <div class="toprow"><h1 id="day">Today</h1>
+<button class="donebtn" data-act="history" aria-label="Done: see everything you’ve finished"><span class="tk" aria-hidden="true">✓</span>Done<b id="dToday"></b></button></div><div id="sub">Loading your list…</div>
     <form class="dump" id="iForm"><input id="iIn" placeholder="Dump a task, hit enter" autocomplete="off" enterkeyhint="done" aria-label="New task for the inbox"><button aria-label="Add to inbox">+</button></form>
   </div>
 </header>
